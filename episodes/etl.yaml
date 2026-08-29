@@ -1,0 +1,116 @@
+# Episode 1 — "A 300-Year-Old ETL Pipeline"  (v2: coherent single-system cut)
+# One location (Dutch mill village), one payload: grain -> flour -> product.
+# Every shot: generative SUBJECT motion (no camera-move-only clips).
+# Adjacent shots connect via FLF2V bridges: the images animate into each other.
+episode: etl
+title: "A 300-Year-Old ETL Pipeline"
+aspect: "9x16"
+fps: 60
+xfade: 0.25          # fallback transition when a bridge fails QC
+photo_dir: /home/deathstar/Photos/spatial
+story: >
+  One continuous pipeline inside a working Dutch windmill: raw grain is hoisted up
+  (extract), wind-driven gears and millstones grind it into flour (transform), and
+  the flour becomes priced products on the mill-shop shelf, dispatched by post (load).
+  The same payload flows through every shot.
+people_blacklist:
+  - IMG_0066.HEIC
+  - IMG_0076.HEIC
+  - IMG_0078.HEIC
+  - IMG_4306.HEIC
+  - IMG_4307.HEIC
+
+shots:
+  - id: s01_hook
+    src: IMG_4243.HEIC
+    stage: hook
+    move: push_in
+    seconds: 6.0
+    hero: true
+    hero_motion_hint: "the huge wooden gears and the vertical shaft turn steadily, the whole mechanism alive and working, dust motes drifting in the light"
+    vo: "This windmill has been running the same E T L pipeline for three hundred years."
+    caption: "A 300-year-old ETL pipeline"
+
+  - id: s02_extract_hoist
+    src: IMG_4249.HEIC
+    stage: extract
+    move: rise
+    seconds: 11.0
+    hero: true
+    bridge_from_prev: true
+    bridge_hint: "the camera travels down from the turning gears through the wooden mill interior to the sack hoist chute"
+    hero_motion_hint: "the hoist rope and chain run upward through the wooden chute, hauling, beams vibrating slightly, dust falling through the light"
+    vo: "Extract. Raw grain comes up this hoist from carts below. One intake, one source of truth. You move raw data to where the compute lives."
+    caption: "EXTRACT — move raw data to the compute"
+
+  - id: s04_transform_gears
+    src: IMG_4241.HEIC
+    stage: transform
+    move: lateral_r
+    seconds: 11.0
+    hero: true
+    bridge_from_prev: true
+    bridge_hint: "the camera travels from the hoist chute across the mill interior to the great wooden gear train"
+    hero_motion_hint: "the giant wooden gear wheels turn together, teeth meshing and driving each other, the whole gear train running"
+    vo: "Transform. Wind torque steps down through this gear train. Every meshing tooth is an interface contract. Break one, and the whole DAG stalls."
+    caption: "TRANSFORM — every tooth is a contract"
+
+  - id: s05_transform_grind
+    src: IMG_4252.HEIC
+    stage: transform
+    move: push_in
+    seconds: 9.0
+    hero: true
+    bridge_from_prev: true
+    bridge_hint: "the camera moves from the turning gear train down to the two huge edge-runner millstones"
+    hero_motion_hint: "the two huge vertical millstones roll forward around their axle, crushing and grinding material beneath them, powder dusting off"
+    vo: "Then the grind. Raw becomes refined. It is irreversible. So you validate before the millstone, not after."
+    caption: "The grind is irreversible — validate first"
+
+  - id: s06_schema_wheels
+    src: IMG_4254.HEIC
+    stage: transform
+    move: orbit_r
+    seconds: 8.0
+    hero: true
+    bridge_from_prev: true
+    bridge_hint: "the camera moves from the working millstones over to the spare gear wheel leaning against the mill wall"
+    hero_motion_hint: "the big spare wooden gear wheel rocks and slowly rotates against the wall as if being turned for fitting, dust drifting"
+    vo: "Spare wheels on the wall. Transforms get versioned, and swapped. The pipeline outlives its parts."
+    caption: "Versioned transforms. Swappable parts."
+
+  - id: s07_load_shelves
+    src: IMG_4256.HEIC
+    stage: load
+    move: lateral_l
+    seconds: 10.0
+    hero: true
+    bridge_from_prev: true
+    bridge_hint: "the camera leaves the wooden mill machinery and arrives at the bright mill-shop shelf of toy windmills"
+    hero_motion_hint: "the little toy windmills on the shop shelf spin their red sails, price tags swaying gently"
+    vo: "Load. Flour becomes product. Priced, shelved, where consumers actually shop. Nobody buys at the millstone. That is your serving layer."
+    caption: "LOAD — nobody buys at the millstone"
+
+  - id: s08_load_postbox
+    src: IMG_4258.HEIC
+    stage: load
+    move: push_in
+    seconds: 7.0
+    hero: true
+    bridge_from_prev: true
+    bridge_hint: "the camera moves from the shop shelf outside to the red cast-iron BRIEVENBUS postbox on the brick wall"
+    hero_motion_hint: "the red cast-iron postbox's letter flap swings open and shut by itself in the wind; the street is completely deserted, nothing else enters the frame"
+    vo: "Or you ship it to them. Push delivery, four hundred years before webhooks."
+    caption: "Push delivery, before webhooks"
+
+  - id: s09_kicker
+    src: IMG_4243.HEIC
+    stage: kicker
+    move: pull_back
+    seconds: 9.0
+    hero: true
+    bridge_from_prev: true
+    bridge_hint: "the camera returns from the red postbox back inside the mill to the great turning gears"
+    hero_motion_hint: "the whole gear mechanism runs steadily, shaft and lantern pinion turning, the pipeline alive"
+    vo: "Your stack calls it Extract, Transform, Load. The Dutch just called it Tuesday. Architecture outlives technology."
+    caption: "Architecture outlives technology."
